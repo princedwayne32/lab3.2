@@ -1,26 +1,38 @@
-const loginForm = document.getElementById('loginForm');
+import React from 'react';
+import './App.css';
 
-function handleSubmit(event, type) {
+function App() {
+  const handleSubmit = (event, type) => {
     event.preventDefault();
     const btn = event.target.querySelector('button[type="submit"]');
     const originalText = btn.innerText;
 
-    // 1. Visual Feedback: Add a loading spinner state
-    btn.innerHTML = `<span class="animate-spin inline-block mr-2">◌</span> Processing...`;
+    btn.innerHTML = `Processing...`;
     btn.disabled = true;
 
-    // 2. Simulate an API Request
     setTimeout(() => {
         btn.innerHTML = originalText;
         btn.disabled = false;
-        
-        // Success Animation
-        const card = document.querySelector('.glass');
-        card.classList.add('scale-95', 'opacity-50');
-        
-        setTimeout(() => {
-            alert(`${type} successful! Redirecting to your workspace...`);
-            card.classList.remove('scale-95', 'opacity-50');
-        }, 300);
+        alert(`${type} successful!`);
     }, 1500);
+  };
+
+  return (
+    <div className="glass-container">
+      <form className="glass" onSubmit={(e) => handleSubmit(e, 'Login')}>
+        <h2>Login Dashboard</h2>
+        <div className="input-group">
+          <label>Email</label>
+          <input type="email" required placeholder="email@example.com" />
+        </div>
+        <div className="input-group">
+          <label>Password</label>
+          <input type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit">Sign In</button>
+      </form>
+    </div>
+  );
 }
+
+export default App;
